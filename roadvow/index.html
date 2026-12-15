@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoadVow · Offline Vehicle Logbook</title>
+<meta name="description" content="Log fuel, charging, service and renewal dates in under 15 seconds — offline, with no account.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#081f1d;--glow:#114b46;--teal:#5eead4;--light:#ccfbf1;--ink:#e2f1ef;--muted:#8fb3ae;--glass:rgba(94,234,212,.08);--rim:rgba(94,234,212,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(920px 680px at 50% 0,var(--glow),transparent 70%),var(--bg);background-repeat:no-repeat;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:36px 20px 56px}
+h1,h2{color:var(--light);font-weight:650;line-height:1.25}
+a{color:var(--teal);text-decoration-color:rgba(94,234,212,.45)}
+a:hover{text-decoration-color:var(--teal)}
+.hero{text-align:center}
+.emblem{width:min(148px,38vw);height:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 14px 28px rgba(4,20,18,.5))}
+h1{font-size:clamp(34px,7vw,52px);margin:.08em 0 .18em;letter-spacing:-.02em}
+.lead{font-size:19px;max-width:560px;margin:0 auto 24px;color:var(--ink)}
+.pill{display:inline-block;border:1px solid var(--rim);background:var(--glass);border-radius:999px;padding:10px 22px;color:var(--light);font-weight:500}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:44px 0 0}
+.card{border:1px solid var(--rim);background:var(--glass);border-radius:20px;padding:20px 22px}
+.card h2{font-size:19px;margin:0 0 10px;color:var(--light)}
+.card ul{margin:0;padding-left:18px;color:var(--ink)}
+.card li{margin:5px 0}
+.note{margin:34px auto 0;max-width:680px;color:var(--muted);font-size:14px;text-align:center}
+footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}
+footer a{margin:0 10px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<svg class="emblem" viewBox="0 0 192 192" width="148" height="148" role="img" aria-label="RoadVow emblem">
+<defs>
+<linearGradient id="rv-bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#13988A"/>
+<stop offset="48%" stop-color="#0F766E"/>
+<stop offset="100%" stop-color="#0A2E2B"/>
+</linearGradient>
+<linearGradient id="rv-asphalt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#424A4F"/>
+<stop offset="100%" stop-color="#2B3236"/>
+</linearGradient>
+<clipPath id="rv-clip">
+<rect x="2" y="2" width="188" height="188" rx="42"/>
+</clipPath>
+</defs>
+<g clip-path="url(#rv-clip)">
+<rect x="0" y="0" width="192" height="192" fill="url(#rv-bg)"/>
+<ellipse cx="96" cy="70" rx="74" ry="44" fill="#5EEAD4" opacity=".14"/>
+<path d="M22,192 C48,154 114,142 128,118 C138,101 124,90 112,82 L126,82 C146,92 168,110 154,136 C140,162 110,174 114,192 Z" fill="url(#rv-asphalt)"/>
+<path d="M22,192 C48,154 114,142 128,118 C138,101 124,90 112,82" fill="none" stroke="#CCFBF1" stroke-width="3" stroke-linecap="round" opacity=".88"/>
+<path d="M114,192 C110,174 140,162 154,136 C168,110 146,92 126,82" fill="none" stroke="#CCFBF1" stroke-width="3" stroke-linecap="round" opacity=".88"/>
+<path d="M68,192 C82,162 130,148 140,124 C146,108 134,94 119,83" fill="none" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 14"/>
+<ellipse cx="95" cy="112" rx="50" ry="10" fill="#0A2E2B" opacity=".65"/>
+<path d="M46,105 L48,91 L60,85 L78,70 L112,70 L129,84 L145,89 L148,104 L142,109 L52,109 Z" fill="#F1F5F9"/>
+<path d="M49,100 L146,100 L142,109 L52,109 Z" fill="#B8C7CF"/>
+<path d="M67,85 L81,74 L109,74 L122,85 Z" fill="#67E8F9"/>
+<line x1="95" y1="74" x2="93" y2="85" stroke="#134E4A" stroke-width="2.5"/>
+<circle cx="142" cy="95" r="4" fill="#5EEAD4"/>
+<circle cx="70" cy="108" r="12" fill="#134E4A"/>
+<circle cx="70" cy="108" r="9" fill="#2B3236"/>
+<circle cx="70" cy="108" r="4.5" fill="#CCFBF1"/>
+<circle cx="124" cy="108" r="12" fill="#134E4A"/>
+<circle cx="124" cy="108" r="9" fill="#2B3236"/>
+<circle cx="124" cy="108" r="4.5" fill="#CCFBF1"/>
+</g>
+<rect x="2" y="2" width="188" height="188" rx="42" fill="none" stroke="#5EEAD4" stroke-opacity=".3" stroke-width="2.5"/>
+</svg>
+<h1>RoadVow</h1>
+<p class="lead">Log fuel, charging, service and renewal dates in under 15 seconds — offline, with no account.</p>
+<span class="pill">Coming soon to Google Play</span>
+</header>
+<div class="grid">
+<section class="card">
+<h2>15-second logging</h2>
+<ul>
+<li>Enter any 2 of 3 fuel fields</li>
+<li>EV partial-charge windows &amp; battery swap</li>
+<li>Trip or odometer input with instant L/100 km · MPG · cost/km result</li>
+<li>Home-screen car-cluster widget</li>
+</ul>
+</section>
+<section class="card">
+<h2>Never miss a due date</h2>
+<ul>
+<li>Multi-item service visits &amp; past-service backfill</li>
+<li>Date or distance reminders with 4 urgency levels</li>
+<li>Region-pack documents for 12 markets + International: MOT, registration, rego, inspection, insurance…</li>
+</ul>
+</section>
+<section class="card">
+<h2>Scan assist &amp; resale report</h2>
+<ul>
+<li>On-device receipt OCR &amp; Snap-now drafts</li>
+<li>Clear spending &amp; consumption charts</li>
+<li>Free shareable PDF/image Vehicle History Report when selling your car or bike</li>
+</ul>
+</section>
+<section class="card">
+<h2>Private &amp; offline by design</h2>
+<ul>
+<li>No account, no ads, no tracking</li>
+<li>Optional daily Google Drive backup to your own hidden app folder</li>
+<li>Local ZIP backup and CSV export</li>
+</ul>
+</section>
+</div>
+<p class="note">Free, with no ads or account. For ages 16 and over. Service intervals, document cycles, and OCR readings are estimates for personal record-keeping — always check your owner&#x27;s manual and official documents.</p>
+<footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Disclaimer &amp; Terms</a><a href="mailto:dev.ironvow@gmail.com">dev.ironvow@gmail.com</a></footer>
+</main>
+</body>
+</html>
