@@ -3,113 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RoadVow · Offline Vehicle Logbook</title>
-<meta name="description" content="Log fuel, charging, service and renewal dates in under 15 seconds — offline, with no account.">
+<title>RoadVow · Car and bike logbook</title>
+<meta name="description" content="An offline logbook for cars and motorbikes: fuel, charging, service, costs and due dates. No account, no ads.">
+<meta property="og:title" content="RoadVow · Car and bike logbook">
+<meta property="og:description" content="Fuel, charging, service, costs and due dates in one offline app. No account, no ads.">
+<meta property="og:image" content="https://phuongtuan1803.github.io/privacy/roadvow/img/share-card.jpg">
+<meta name="theme-color" content="#b4ede4">
 <link rel="icon" href="icon.png">
 <style>
-:root{--bg:#081f1d;--glow:#114b46;--teal:#5eead4;--light:#ccfbf1;--ink:#e2f1ef;--muted:#8fb3ae;--glass:rgba(94,234,212,.08);--rim:rgba(94,234,212,.22)}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(920px 680px at 50% 0,var(--glow),transparent 70%),var(--bg);background-repeat:no-repeat;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-main{max-width:880px;margin:0 auto;padding:36px 20px 56px}
-h1,h2{color:var(--light);font-weight:650;line-height:1.25}
-a{color:var(--teal);text-decoration-color:rgba(94,234,212,.45)}
-a:hover{text-decoration-color:var(--teal)}
-.hero{text-align:center}
-.emblem{width:min(148px,38vw);height:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 14px 28px rgba(4,20,18,.5))}
-h1{font-size:clamp(34px,7vw,52px);margin:.08em 0 .18em;letter-spacing:-.02em}
-.lead{font-size:19px;max-width:560px;margin:0 auto 24px;color:var(--ink)}
-.pill{display:inline-block;border:1px solid var(--rim);background:var(--glass);border-radius:999px;padding:10px 22px;color:var(--light);font-weight:500}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:44px 0 0}
-.card{border:1px solid var(--rim);background:var(--glass);border-radius:20px;padding:20px 22px}
-.card h2{font-size:19px;margin:0 0 10px;color:var(--light)}
-.card ul{margin:0;padding-left:18px;color:var(--ink)}
-.card li{margin:5px 0}
-.note{margin:34px auto 0;max-width:680px;color:var(--muted);font-size:14px;text-align:center}
-footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}
-footer a{margin:0 10px}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;font-display:swap;src:url(fonts/be-vietnam-medium.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(fonts/be-vietnam-bold.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#0f3d3a;--ground:#1f6b62;--deep:#0a3b36;--mint:#ccfbf1;--soft:#d5efe9;--teal:#0f766e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:#fff;font:500 17px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,ul{margin:0}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #5eead4;outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+.hero{position:relative;background:linear-gradient(#b4ede4,#e4f9f5 78%);color:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:11px}
+.bar nav{display:flex;gap:24px;font-size:16px}
+.bar nav a{text-decoration:none;padding-block:10px}
+.bar nav a:hover{text-decoration:underline}
+.say{max-width:min(560px,54%);padding-block:clamp(28px,6vw,84px) 24px}
+.say p{font-size:20px;margin-top:20px;max-width:30em}
+.soon{display:inline-block;margin-top:28px;background:var(--teal);color:#fff;font-weight:700;border-radius:999px;padding:13px 26px}
+.scene{display:block;width:100%;height:clamp(210px,20vw,300px)}
+
+.ground{background:linear-gradient(var(--ground),var(--deep) 1500px);position:relative}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,96px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.row p{margin-top:18px;color:var(--soft);max-width:32em}
+.row ul{margin-top:18px;padding-left:1.1em;color:var(--soft)}
+.row li{margin-top:8px}
+.row li::marker{color:#5eead4}
+.phone{width:min(310px,78vw);margin-inline:auto;border:9px solid #0e1c1b;border-radius:46px;overflow:hidden;background:#0e1c1b;box-shadow:0 0 0 1.5px rgba(204,251,241,.4),0 28px 50px rgba(2,25,22,.38)}
+.phone img{width:100%;border-radius:36px}
+.lead .phone{position:relative;margin-top:clamp(-720px,-62vw,-560px);width:330px}
+.lead{align-items:start}
+.flip>:first-child{order:2}
+
+.private{background:#ddf5ee;color:var(--ink)}
+.private .wrap{padding-block:clamp(48px,7vw,88px)}
+.private .intro{max-width:36em;margin-top:16px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px}
+.ways strong{display:block;font-size:20px;line-height:1.3;margin-bottom:8px}
+.end{background:var(--deep)}
+.end .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,96px);padding-block:clamp(48px,6vw,80px)}
+.end h2{font-size:26px}
+.end p{color:var(--soft);margin-top:14px}
+footer{border-top:1px solid rgba(204,251,241,.2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:24px;font-size:15px;color:var(--soft)}
+footer a{padding-block:8px}
+
+@media(max-width:900px){
+.row,.end .wrap{grid-template-columns:minmax(0,1fr)}
+.lead .phone{margin-top:0;width:min(310px,78vw)}
+.flip>:first-child{order:0}
+.ways{grid-template-columns:minmax(0,1fr);gap:24px}
+.bar nav{gap:16px}
+.say{max-width:560px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
 <header class="hero">
-<svg class="emblem" viewBox="0 0 192 192" width="148" height="148" role="img" aria-label="RoadVow emblem">
+<div class="wrap">
+<div class="bar">
+<a class="brand" href="./"><img src="icon.png" width="192" height="192" alt="">RoadVow</a>
+<nav aria-label="Page"><a href="#features">Features</a><a href="#private">Your data</a></nav>
+</div>
+<div class="say">
+<h1>The logbook your car and bike deserve</h1>
+<p>Fuel, charging, service, costs and due dates in one app that works offline. No account, no ads.</p>
+<span class="soon">Coming soon to Google Play</span>
+</div>
+</div>
+<svg class="scene" viewBox="0 0 1440 300" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
 <defs>
-<linearGradient id="rv-bg" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#13988A"/>
-<stop offset="48%" stop-color="#0F766E"/>
-<stop offset="100%" stop-color="#0A2E2B"/>
-</linearGradient>
-<linearGradient id="rv-asphalt" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#424A4F"/>
-<stop offset="100%" stop-color="#2B3236"/>
-</linearGradient>
-<clipPath id="rv-clip">
-<rect x="2" y="2" width="188" height="188" rx="42"/>
-</clipPath>
+<linearGradient id="tar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5256"/><stop offset="1" stop-color="#2b3236"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eef4f6"/><stop offset="1" stop-color="#b9c9d0"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ce4f2"/><stop offset="1" stop-color="#1b7f95"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
 </defs>
-<g clip-path="url(#rv-clip)">
-<rect x="0" y="0" width="192" height="192" fill="url(#rv-bg)"/>
-<ellipse cx="96" cy="70" rx="74" ry="44" fill="#5EEAD4" opacity=".14"/>
-<path d="M22,192 C48,154 114,142 128,118 C138,101 124,90 112,82 L126,82 C146,92 168,110 154,136 C140,162 110,174 114,192 Z" fill="url(#rv-asphalt)"/>
-<path d="M22,192 C48,154 114,142 128,118 C138,101 124,90 112,82" fill="none" stroke="#CCFBF1" stroke-width="3" stroke-linecap="round" opacity=".88"/>
-<path d="M114,192 C110,174 140,162 154,136 C168,110 146,92 126,82" fill="none" stroke="#CCFBF1" stroke-width="3" stroke-linecap="round" opacity=".88"/>
-<path d="M68,192 C82,162 130,148 140,124 C146,108 134,94 119,83" fill="none" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 14"/>
-<ellipse cx="95" cy="112" rx="50" ry="10" fill="#0A2E2B" opacity=".65"/>
-<path d="M46,105 L48,91 L60,85 L78,70 L112,70 L129,84 L145,89 L148,104 L142,109 L52,109 Z" fill="#F1F5F9"/>
-<path d="M49,100 L146,100 L142,109 L52,109 Z" fill="#B8C7CF"/>
-<path d="M67,85 L81,74 L109,74 L122,85 Z" fill="#67E8F9"/>
-<line x1="95" y1="74" x2="93" y2="85" stroke="#134E4A" stroke-width="2.5"/>
-<circle cx="142" cy="95" r="4" fill="#5EEAD4"/>
-<circle cx="70" cy="108" r="12" fill="#134E4A"/>
-<circle cx="70" cy="108" r="9" fill="#2B3236"/>
-<circle cx="70" cy="108" r="4.5" fill="#CCFBF1"/>
-<circle cx="124" cy="108" r="12" fill="#134E4A"/>
-<circle cx="124" cy="108" r="9" fill="#2B3236"/>
-<circle cx="124" cy="108" r="4.5" fill="#CCFBF1"/>
+<path d="M0 118C180 70 330 96 520 78S900 20 1120 44s240 30 320 8V300H0Z" fill="#a5e3d8"/>
+<path d="M0 168C200 128 380 150 600 128s420-60 600-40 180 14 240 4V300H0Z" fill="#7fd0c3"/>
+<path d="M0 232C260 226 420 204 640 170S1120 112 1440 120V300H0Z" fill="#1f6b62"/>
+<path d="M0 224C260 218 420 196 640 162S1120 104 1440 112" fill="none" stroke="#5eead4" stroke-width="72"/>
+<path d="M0 226C260 220 420 198 640 164S1120 106 1440 114" fill="none" stroke="url(#tar)" stroke-width="68"/>
+<path d="M0 226C260 220 420 198 640 164S1120 106 1440 114" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="30 24"/>
+<g transform="translate(150 119) rotate(-4)">
+<path d="M196 58 340 34v62L196 76Z" fill="url(#beam)"/>
+<ellipse cx="104" cy="101" rx="104" ry="9" fill="#0d1c1b" opacity=".5"/>
+<path d="M8 92V50q0-6 5-8L34 8q4-6 11-6h76q7 0 12 5l30 33 29 7q9 3 10 12v27q0 6-6 6Z" fill="url(#body)"/>
+<path d="M8 78h194v8q0 6-6 6H8Z" fill="#9fb3bb"/>
+<path d="M26 42 42 13q2-3 6-3h24v32ZM79 10h39q5 0 8 4l25 28H79Z" fill="url(#glass)"/>
+<path d="M75 42v48M152 42v48" stroke="#b4c4cb" stroke-width="2"/>
+<path d="M84 54h14M160 54h-14" stroke="#8fa4ac" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M8 52h7v14H8Z" fill="#ef4444"/><path d="M188 54h13l1 10h-12Z" fill="#fff3c4"/>
+<path d="M22 92a24 24 0 0 1 48 0ZM138 92a24 24 0 0 1 48 0Z" fill="#17292b"/>
+<g id="w"><circle cx="46" cy="92" r="18" fill="#101c1e"/><circle cx="46" cy="92" r="10.5" fill="#dbe6ea"/><circle cx="46" cy="92" r="4" fill="#5a6d74"/></g>
+<use href="#w" x="116"/>
 </g>
-<rect x="2" y="2" width="188" height="188" rx="42" fill="none" stroke="#5EEAD4" stroke-opacity=".3" stroke-width="2.5"/>
 </svg>
-<h1>RoadVow</h1>
-<p class="lead">Log fuel, charging, service and renewal dates in under 15 seconds — offline, with no account.</p>
-<span class="pill">Coming soon to Google Play</span>
 </header>
-<div class="grid">
-<section class="card">
-<h2>15-second logging</h2>
-<ul>
-<li>Enter any 2 of 3 fuel fields</li>
-<li>EV partial-charge windows &amp; battery swap</li>
-<li>Trip or odometer input with instant L/100 km · MPG · cost/km result</li>
-<li>Home-screen car-cluster widget</li>
-</ul>
+
+<main>
+<div class="ground" id="features">
+<div class="wrap">
+<section class="row lead">
+<div>
+<h2>What's next is on the first screen</h2>
+<p>Home shows the odometer, the next service on the road ahead, and what needs doing first. Mark it done or snooze it right there.</p>
+</div>
+<div class="phone"><img src="img/home.webp" width="600" height="1241" alt="Home screen: 31,480 miles, engine oil due in 240 miles, inspection due in 6 days"></div>
 </section>
-<section class="card">
-<h2>Never miss a due date</h2>
-<ul>
-<li>Multi-item service visits &amp; past-service backfill</li>
-<li>Date or distance reminders with 4 urgency levels</li>
-<li>Region-pack documents for 12 markets + International: MOT, registration, rego, inspection, insurance…</li>
-</ul>
+
+<section class="row flip">
+<div>
+<h2>Log a fill-up with two numbers</h2>
+<p>Type the odometer and the total. The unit price comes from last time and the quantity is worked out for you. You see your consumption as soon as you save.</p>
+<ul><li>EV charging and battery swaps too</li><li>Partial and missed fill-ups handled</li><li>No time now? Snap the receipt, finish later</li></ul>
+</div>
+<div class="phone"><img src="img/fuel.webp" width="600" height="1241" loading="lazy" alt="Fill-up form with odometer 31,765 and total 33.40 dollars"></div>
 </section>
-<section class="card">
-<h2>Snap receipt &amp; resale report</h2>
-<ul>
-<li>Snap a receipt now, fill in the details later</li>
-<li>Clear spending &amp; consumption charts</li>
-<li>Free shareable Vehicle History Report image when selling your car or bike</li>
-</ul>
+
+<section class="row">
+<div>
+<h2>Service and paperwork, before they're late</h2>
+<p>Reminders run by date, by distance, or whichever comes first. Inspection, registration and insurance count down next to the oil change.</p>
+<ul><li>Many items in one service visit</li><li>Each item can set its next reminder</li><li>Add past services to complete the history</li></ul>
+</div>
+<div class="phone"><img src="img/due.webp" width="600" height="1241" loading="lazy" alt="Due screen: two items due soon, then registration and insurance"></div>
 </section>
-<section class="card">
-<h2>Private &amp; offline by design</h2>
-<ul>
-<li>No account, no ads, no tracking</li>
-<li>Optional daily Google Drive backup to your own hidden app folder</li>
-<li>Local ZIP backup and CSV export</li>
-</ul>
+
+<section class="row flip">
+<div>
+<h2>What your vehicle really costs</h2>
+<p>Cost per mile or kilometre, real consumption, and spending by month and by category: fuel, service, documents and the rest.</p>
+</div>
+<div class="phone"><img src="img/reports.webp" width="600" height="1241" loading="lazy" alt="Reports: 0.20 dollars per mile, 29.9 mpg, 11,375 miles, and a chart of spending by month"></div>
+</section>
+
+<section class="row">
+<div>
+<h2>Selling it? Show its history</h2>
+<p>Make one clear image with the distance, the services and what is coming up. You choose the period and what it includes.</p>
+</div>
+<div class="phone"><img src="img/share.webp" width="600" height="1067" loading="lazy" alt="Vehicle history image with totals, the latest maintenance and what is coming up"></div>
 </section>
 </div>
-<p class="note">Free for up to 2 active vehicles (archived vehicles do not count), with no ads or account. For ages 16 and over. Service intervals and document cycles are estimates for personal record-keeping — always check your owner&#x27;s manual and official documents.</p>
-<footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Disclaimer &amp; Terms</a><a href="mailto:dev.ironvow@gmail.com">dev.ironvow@gmail.com</a></footer>
+</div>
+
+<section class="private" id="private">
+<div class="wrap">
+<h2>Your records stay on your phone</h2>
+<p class="intro">RoadVow has no servers and no accounts. Copies leave the phone only when you back up, export or share them.</p>
+<div class="ways">
+<p><strong>Google Drive</strong>Optional backup to a hidden app folder in your own Drive. The app cannot see your other files.</p>
+<p><strong>ZIP file</strong>A full backup, photos included, saved where you choose and restorable on another phone.</p>
+<p><strong>CSV export</strong>All entries in one spreadsheet file, at any time.</p>
+</div>
+</div>
+</section>
+
+<section class="end">
+<div class="wrap">
+<div>
+<h2>Made for where you drive</h2>
+<p>Currency, units, fuel grades and document types are ready for Australia, Canada, Germany, India, Indonesia, Japan, Malaysia, the Philippines, Thailand, the United Kingdom, the United States and Vietnam. Anywhere else, use International.</p>
+<p>In English and Vietnamese.</p>
+</div>
+<div>
+<h2>Good to know</h2>
+<p>Up to 2 active vehicles at a time; archived ones do not count. For ages 16 and over.</p>
+<p>Receipt photos use Google ML Kit on your phone, which may send Google usage statistics, never your photos. Service intervals and document dates are for your own records: always check the owner's manual and official documents.</p>
+</div>
+</div>
+</section>
 </main>
+
+<footer><div class="wrap"><a href="privacy.html">Privacy policy</a><a href="terms.html">Disclaimer and terms</a><a href="mailto:dev.ironvow@gmail.com">dev.ironvow@gmail.com</a></div></footer>
 </body>
 </html>
